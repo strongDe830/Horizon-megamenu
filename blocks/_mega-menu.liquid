@@ -1,0 +1,282 @@
+{% assign block_settings = block.settings %}
+{%- capture mega_menu -%}
+    <li class="mega-menu__content mega-menu__column mega-menu__column--span-1 header-menu__left-side" data-handle="{{ block.settings.target_text | handleize }}">
+        <div class="link-list">
+            <ul>
+                {% for link in block.settings.inside_menu.links %}
+                    <li>
+                        <a
+                            href="{{ link.url }}"
+                            class="mega-menu__link"
+                        >
+                            <span class="mega-menu__link-title wrap-text">{{- link.title -}}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="image-wrapper">
+            <a href="{{ block.settings.cta_link }}">
+                <div class="image">
+                    {%- assign featured = block.settings.cta_image -%}
+                    {% if featured != blank %}
+                        <img
+                            src="{{ featured | image_url: width: 800 }}"
+                            alt="{{ featured.alt | escape }}"
+                            loading="lazy"
+                            class="mega-menu_image"
+                        >
+                    {% endif %}
+                </div>
+            </a>
+            <div class="text">
+                {%- if block.settings.cta_text != blank -%}
+                    <span>{{ block.settings.cta_text }}</span>
+                {%- endif -%}
+            </div>
+        </div>
+    </li>
+{%- endcapture -%}
+
+{% capture children %}
+    {% for link in block_settings.menu.links %}
+        <li
+            role="presentation"
+            class="menu-list__list-item"
+            on:focus="/activate"
+            on:blur="/deactivate"
+            on:pointerenter="/activate"
+            on:pointerleave="/deactivate"
+        >
+            <a
+            href="{{ link.url }}"
+            data-skip-node-update="true"
+            class="menu-list__link{% if link.active %} menu-list__link--active{% endif %}"
+            {%- if link.links != blank -%}
+                aria-controls="submenu-{{ forloop.index }}"
+                aria-haspopup="true"
+                aria-expanded="false"
+            {%- endif -%}
+            ref="menuitem"
+            >
+            <span class="menu-list__link-title">{{- link.title -}}</span>
+            </a>
+            {%- if link.links != blank -%}
+            <div class="menu-list__submenu{{ color_scheme_classes }}" ref="submenu[]">
+                <div
+                id="submenu-{{ forloop.index }}"
+                class="menu-list__submenu-inner"
+                style="{% render 'submenu-font-styles', settings: block_settings %}"
+                >
+                {% assign list_id = 'MegaMenuList-' | append: forloop.index %}
+                <div class="mega-menu section section--full-width-margin section--{{ section.settings.section_width }}">
+                    <div
+                    class="mega-menu__grid"
+                    data-menu-grid-id="{{ list_id }}"
+                    >
+                    {% render 'mega-menu-list',
+                        parent_link: link,
+                        id: list_id,
+                        section: section,
+                        grid_columns_count: 5,
+                        grid_columns_count_tablet: 4,
+                        grid_columns_count_collection_images: 8,
+                        menu_content_type: menu_content_type,
+                        content_aspect_ratio: ratio,
+                        image_border_radius: image_border_radius,
+                        mega_menu: mega_menu
+                    %}
+                    </div>
+                </div>
+                </div>
+            </div>
+            {%- endif -%}
+        </li>
+    {% endfor %}
+    <li
+        class="menu-list__list-item"
+        role="presentation"
+        slot="more"
+        on:focus="/activate"
+        on:blur="/deactivate"
+        on:pointerenter="/activate"
+        on:pointerleave="/deactivate"
+        >
+        <button role="menuitem" class="button menu-list__link button-unstyled">
+            <span class="menu-list__link-title">{{ 'actions.more' | t }}</span>
+        </button>
+    </li>
+{% endcapture %}
+
+{% capture mobile_menu %}
+    {% for link in block_settings.menu.links %}
+        <li
+            role="presentation"
+            class="menu-list__list-item"
+            on:focus="/activate"
+            on:blur="/deactivate"
+            on:pointerenter="/activate"
+            on:pointerleave="/deactivate"
+        >
+            <a
+            href="{{ link.url }}"
+            data-skip-node-update="true"
+            class="menu-list__link{% if link.active %} menu-list__link--active{% endif %}"
+            {%- if link.links != blank -%}
+                aria-controls="submenu-{{ forloop.index }}"
+                aria-haspopup="true"
+                aria-expanded="false"
+            {%- endif -%}
+            ref="menuitem"
+            >
+            <span class="menu-list__link-title">{{- link.title -}}</span>
+            </a>
+            {%- if link.links != blank -%}
+            <div class="menu-list__submenu{{ color_scheme_classes }}" ref="submenu[]">
+                <div
+                id="submenu-{{ forloop.index }}"
+                class="menu-list__submenu-inner"
+                style="{% render 'submenu-font-styles', settings: block_settings %}"
+                >
+                {% assign list_id = 'MegaMenuList-' | append: forloop.index %}
+                <div class="mega-menu section section--full-width-margin section--{{ section.settings.section_width }}">
+                    <div
+                    class="mega-menu__grid"
+                    data-menu-grid-id="{{ list_id }}"
+                    >
+                    {% render 'mega-menu-list',
+                        parent_link: link,
+                        id: list_id,
+                        section: section,
+                        grid_columns_count: 5,
+                        grid_columns_count_tablet: 4,
+                        grid_columns_count_collection_images: 8,
+                        menu_content_type: menu_content_type,
+                        content_aspect_ratio: ratio,
+                        image_border_radius: image_border_radius,
+                    %}
+                    </div>
+                </div>
+                </div>
+            </div>
+            {%- endif -%}
+        </li>
+    {% endfor %}
+{% endcapture %}
+
+<div
+    class="menu-list hidden"
+    style="{% render 'menu-font-styles', settings: block_settings %}"
+    data-target="{{ block.settings.parent_link_title }}"
+>   
+{% assign class = 'overflow-menu' %}
+{% render 'overflow-list',
+    class: class,
+    ref: 'overflowMenu',
+    children: children,
+    minimum-items: 2,
+    data-testid: 'header-menu-overflow-list',
+    attributes: 'data-skip-node-update'
+%}
+</div>
+
+<div class="hidden desktop:hidden mm-panel" data-panel="panel-{{ block_settings.parent_link_title | handleize }}">
+    {{ mobile_menu }}
+</div>
+<style>
+    .mega-menu__content .link-list ul {
+        list-style: none;
+        padding: 0;
+    }
+    .mega-menu__content .link-list ul a span {
+        color: #433E48;
+        font-family: universe;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 28px;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;        
+    }
+    .mega-menu__content .link-list ul a {
+        padding: 0;
+    }
+    .mega-menu__content .image-wrapper {
+        margin-top: 34px;
+    }
+    .mega-menu__content .image-wrapper .image {
+        width: 96%;
+        height: 100%;
+    }
+    .mega-menu__content .image-wrapper .image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .mega-menu__content .image-wrapper .text {
+        margin-top: 12px;
+    }
+    .mega-menu__content .image-wrapper .text span {
+        color: #433E48;
+        font-family: universe;
+        font-size: 10px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: 0.2px;
+    }
+</style>
+
+{% schema %}
+{
+  "name": "mega menu",
+  "tag": null,
+    "settings": [
+        {
+            "type": "text",
+            "id": "parent_link_title",
+            "label": "Parent menu item title",
+            "info": "Must match the top-level menu item exactly, e.g. 'Mystery & Crime'."
+        },
+        {
+          "type": "text",
+          "id": "target_text",
+          "label": "Target mega menu title"
+        },
+        {
+            "type": "link_list",
+            "id": "menu",
+            "label": "Menu"
+        },
+        {
+            "type": "link_list",
+            "id": "inside_menu",
+            "label": "Menus on mega menu"
+        },
+        {
+            "type": "header",
+            "content": "CTA Settings"
+        },
+        {
+          "type": "image_picker",
+          "id": "cta_image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "Text"
+        },
+        {
+            "type": "url",
+            "id": "cta_link",
+            "label": "Link"
+        }
+    ],
+  "presets": [
+    {
+      "name": "mega menu"
+    }
+  ]
+}
+{% endschema %}

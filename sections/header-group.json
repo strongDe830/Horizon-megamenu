@@ -1,0 +1,156 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "header_announcements_9jGBFp": {
+      "type": "header-announcements",
+      "blocks": {
+        "announcement_BxgCk9": {
+          "type": "_announcement",
+          "settings": {
+            "text": "Welcome to our store",
+            "link": "",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "announcement_BxgCk9"
+      ],
+      "disabled": true,
+      "name": "t:names.announcement_bar",
+      "settings": {
+        "speed": 5,
+        "section_width": "page-width",
+        "color_scheme": "scheme-1",
+        "divider_width": 1,
+        "padding-block-start": 15,
+        "padding-block-end": 15
+      }
+    },
+    "header_section": {
+      "type": "header",
+      "blocks": {
+        "header-logo": {
+          "type": "_header-logo",
+          "static": true,
+          "settings": {
+            "hide_logo_on_home_page": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "header-menu": {
+          "type": "_header-menu",
+          "static": true,
+          "settings": {
+            "target_text": "Produits",
+            "color_scheme": "",
+            "type_font_primary_size": "1.25rem",
+            "menu_font_style": "inverse",
+            "type_font_primary_link": "body",
+            "type_case_primary_link": "none",
+            "menu_style": "featured_products",
+            "featured_products_aspect_ratio": "4 / 5",
+            "featured_collections_aspect_ratio": "16 / 9",
+            "image_border_radius": 0,
+            "navigation_bar": false,
+            "color_scheme_navigation_bar": "",
+            "drawer_accordion": false,
+            "drawer_accordion_expand_first": false,
+            "drawer_dividers": false
+          },
+          "blocks": {
+            "mega_menu_tHJ6T4": {
+              "type": "_mega-menu",
+              "name": "mega menu",
+              "settings": {
+                "parent_link_title": "Produits",
+                "target_text": "Couverts",
+                "menu": "main-menu",
+                "inside_menu": "inside-menu",
+                "cta_image": "shopify://shop_images/FUSE_CLOSE_UP_V2_2.png",
+                "cta_text": "Légende Lorem ipsum",
+                "cta_link": "shopify://products/couverts"
+              },
+              "blocks": {}
+            },
+            "mega_menu_i73gmL": {
+              "type": "_mega-menu",
+              "name": "mega menu",
+              "settings": {
+                "parent_link_title": "Coffrets et Ménagères",
+                "target_text": "Vaisselle",
+                "menu": "main-menu",
+                "inside_menu": "mega-menu",
+                "cta_image": "shopify://shop_images/2c3b82f1004310de00f80c372813b04d757757c7_09d636e9-a35e-4bb6-9dad-88b46316016d.jpg",
+                "cta_text": "Légende Lorem ipsum",
+                "cta_link": "#"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "mega_menu_tHJ6T4",
+            "mega_menu_i73gmL"
+          ]
+        }
+      },
+      "settings": {
+        "menu": "mega-menu",
+        "right_menu": "menu-right-bar",
+        "logo_position": "center",
+        "menu_position": "left",
+        "menu_row": "top",
+        "show_search": true,
+        "search_position": "right",
+        "search_row": "top",
+        "show_country": true,
+        "country_selector_style": false,
+        "show_language": true,
+        "localization_font": "heading",
+        "localization_font_size": "0.875rem",
+        "localization_position": "right",
+        "localization_row": "top",
+        "section_width": "page-width",
+        "section_height": "standard",
+        "enable_sticky_header": "always",
+        "divider_width": 0,
+        "divider_size": "page-width",
+        "border_width": 0,
+        "color_scheme_top": "scheme-1",
+        "color_scheme_bottom": "",
+        "color_scheme_transparent": "scheme-6",
+        "enable_transparent_header_home": false,
+        "home_color_scheme": "inverse",
+        "enable_transparent_header_product": false,
+        "product_color_scheme": "default",
+        "enable_transparent_header_collection": false,
+        "collection_color_scheme": "default",
+        "custom_page": false,
+        "page_space": 32
+      }
+    }
+  },
+  "order": [
+    "header_announcements_9jGBFp",
+    "header_section"
+  ]
+}

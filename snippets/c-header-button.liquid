@@ -1,0 +1,363 @@
+<nav class="mm" data-mobile-menu>
+  {%- comment -%}
+    STEP 1 — ROOT PANEL
+  {%- endcomment -%}
+  <section class="mm-panel is-active" data-panel="root">
+    <header class="mm-header">
+      <button class="mm-close" type="button" data-menu-close>&times;</button>
+      <h2 class="mm-title">Menu</h2>
+    </header>
+
+    <ul class="mm-list">
+      {%- for link in linklists.main-menu.links -%}
+        <li class="mm-item">
+          {% if link.links.size > 0 %}
+            <button class="mm-link mm-link--has-children"
+                    type="button"
+                    data-menu-open
+                    data-target="panel-{{ link.handle | handleize }}">
+              {{ link.title }}
+              <span class="mm-arrow">&rsaquo;</span>
+            </button>
+          {% else %}
+            <a class="mm-link" href="{{ link.url }}">{{ link.title }}</a>
+          {% endif %}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  {%- comment -%}
+    STEP 2 — for example “Produits”
+  {%- endcomment -%}
+  {%- assign produits = linklists.main-menu.links | where: "title", "Produits" | first -%}
+  {% if produits %}
+    <section class="mm-panel" data-panel="panel-{{ produits.handle | handleize }}">
+      <header class="mm-header">
+        <button class="mm-back" type="button" data-menu-back data-back-target="root">
+          &lsaquo;
+        </button>
+        <h2 class="mm-title">{{ produits.title }}</h2>
+      </header>
+
+      <ul class="mm-list">
+        {% for child in produits.links %}
+          <li class="mm-item">
+            {% if child.title == 'Couverts' %}
+              <!-- this one goes to STEP 3 with accordion -->
+              <button class="mm-link mm-link--has-children"
+                      type="button"
+                      data-menu-open
+                      data-target="panel-couverts">
+                {{ child.title }}
+                <span class="mm-arrow">&rsaquo;</span>
+              </button>
+            {% elsif child.links.size > 0 %}
+              <!-- could have its own 3rd panel if you want -->
+              <a class="mm-link" href="{{ child.url }}">{{ child.title }}</a>
+            {% else %}
+              <a class="mm-link" href="{{ child.url }}">{{ child.title }}</a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {%- comment -%}
+    STEP 3 — “Couverts” panel, with accordion
+    (you can generate this from the menu, here it's semi-static for clarity)
+  {%- endcomment -%}
+  <section class="mm-panel" data-panel="panel-couverts">
+    <header class="mm-header">
+      <button class="mm-back" type="button" data-menu-back data-back-target="panel-{{ produits.handle | handleize }}">
+        &lsaquo;
+      </button>
+      <h2 class="mm-title">Couverts</h2>
+    </header>
+
+    <div class="mm-body">
+
+      <a class="mm-link mm-link--top" href="/collections/couverts">
+        Voir tous les couverts
+      </a>
+
+      <!-- Accordion group 1 -->
+      <div class="mm-accordion" data-accordion>
+        <button class="mm-accordion__header" type="button" data-accordion-toggle aria-expanded="true">
+          <span>Couverts de table</span>
+          <span class="mm-accordion__icon" data-accordion-icon>−</span>
+        </button>
+        <div class="mm-accordion__body is-open" data-accordion-body>
+          <ul class="mm-sublist">
+            <li><a href="/collections/coffrets-de-couverts">Coffrets de couverts</a></li>
+            <li><a href="/collections/fourchettes">Fourchettes</a></li>
+            <li><a href="/collections/couteaux">Couteaux</a></li>
+            <li><a href="/collections/cuilleres">Cuillères</a></li>
+            <li><a href="/collections/cuilleres-dessert">Cuillères à dessert</a></li>
+            <li><a href="/collections/couverts-poisson">Couverts à poisson</a></li>
+            <li><a href="/collections/couverts-table"><strong>Tous les couverts de table</strong></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Accordion group 2 -->
+      <div class="mm-accordion" data-accordion>
+        <button class="mm-accordion__header" type="button" data-accordion-toggle aria-expanded="false">
+          <span>Service</span>
+          <span class="mm-accordion__icon" data-accordion-icon>+</span>
+        </button>
+        <div class="mm-accordion__body" data-accordion-body>
+          <ul class="mm-sublist">
+            <li><a href="#">Service 1</a></li>
+            <li><a href="#">Service 2</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Accordion group 3 -->
+      <div class="mm-accordion" data-accordion>
+        <button class="mm-accordion__header" type="button" data-accordion-toggle aria-expanded="false">
+          <span>Coutellerie</span>
+          <span class="mm-accordion__icon" data-accordion-icon>+</span>
+        </button>
+        <div class="mm-accordion__body" data-accordion-body>
+          <ul class="mm-sublist">
+            <li><a href="#">Couteau de chef</a></li>
+            <li><a href="#">Couteau à steak</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Accordion group 4 -->
+      <div class="mm-accordion" data-accordion>
+        <button class="mm-accordion__header" type="button" data-accordion-toggle aria-expanded="false">
+          <span>Accessoires</span>
+          <span class="mm-accordion__icon" data-accordion-icon>+</span>
+        </button>
+        <div class="mm-accordion__body" data-accordion-body>
+          <ul class="mm-sublist">
+            <li><a href="#">Porte-couteaux</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Promo cards like in your screenshot -->
+      <div class="mm-grid">
+        <a href="/collections" class="mm-card">
+          <img src="{{ 'collections.jpg' | asset_url }}" alt="">
+          <span>Les collections</span>
+        </a>
+        <a href="/nouveautes" class="mm-card">
+          <img src="{{ 'nouveautes.jpg' | asset_url }}" alt="">
+          <span>Les nouveautés</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+</nav>
+
+<style>
+    /* container */
+    .mm {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    z-index: 9999;
+    font-size: 14px;
+    }
+
+    /* each step */
+    .mm-panel {
+    position: absolute;
+    inset: 0;
+    display: none;
+    background: #fff;
+    }
+
+    .mm-panel.is-active {
+    display: block;
+    }
+
+    /* top bar */
+    .mm-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    height: 48px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+    }
+
+    .mm-title {
+    flex: 1;
+    text-align: center;
+    font-weight: 600;
+    }
+
+    .mm-close,
+    .mm-back {
+    border: 0;
+    background: none;
+    font-size: 24px;
+    line-height: 1;
+    }
+
+    .mm-body {
+    padding: 12px 16px 24px;
+    height: calc(100% - 48px);
+    overflow-y: auto;
+    }
+
+    .mm-list,
+    .mm-sublist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    }
+
+    .mm-item {
+    border-bottom: 1px solid #eee;
+    }
+
+    .mm-link {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    text-align: left;
+    text-decoration: none;
+    border: 0;
+    background: none;
+    }
+
+    .mm-link--has-children {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+
+    .mm-link--top {
+    padding: 12px 0 18px;
+    }
+
+    .mm-arrow {
+    font-size: 18px;
+    }
+
+    /* accordion */
+    .mm-accordion {
+    border-bottom: 1px solid #eee;
+    }
+
+    .mm-accordion__header {
+    width: 100%;
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 0;
+    background: none;
+    }
+
+    .mm-accordion__body {
+    display: none;
+    padding-bottom: 12px;
+    }
+
+    .mm-accordion__body.is-open {
+    display: block;
+    }
+
+    .mm-sublist li a {
+    display: block;
+    padding: 4px 0;
+    }
+
+    /* promo grid */
+    .mm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+    }
+
+    .mm-card img {
+    width: 100%;
+    display: block;
+    }
+    .mm-card span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+    const menu = document.querySelector('[data-mobile-menu]');
+    if (!menu) return;
+
+    const panels = menu.querySelectorAll('.mm-panel');
+    const openButtons = menu.querySelectorAll('[data-menu-open]');
+    const backButtons = menu.querySelectorAll('[data-menu-back]');
+    const closeButton = menu.querySelector('[data-menu-close]');
+
+    function showPanel(id) {
+        panels.forEach(p => p.classList.remove('is-active'));
+        const target = menu.querySelector('[data-panel="' + id + '"]');
+        if (target) target.classList.add('is-active');
+    }
+
+    // open next step
+    openButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+        const target = this.dataset.target;
+        showPanel(target);
+        });
+    });
+
+    // back to previous step
+    backButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+        const target = this.dataset.backTarget;
+        showPanel(target);
+        });
+    });
+
+    // close menu (if you hide it with a class)
+    if (closeButton) {
+        closeButton.addEventListener('click', function () {
+        menu.classList.remove('is-open');
+        showPanel('root');
+        });
+    }
+
+    // ACCORDION
+    const accordions = menu.querySelectorAll('[data-accordion]');
+    accordions.forEach(acc => {
+        const toggle = acc.querySelector('[data-accordion-toggle]');
+        const body   = acc.querySelector('[data-accordion-body]');
+        const icon   = acc.querySelector('[data-accordion-icon]');
+
+        if (!toggle || !body) return;
+
+        // initial state based on class
+        if (body.classList.contains('is-open')) {
+        toggle.setAttribute('aria-expanded', 'true');
+        } else {
+        toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        toggle.addEventListener('click', function () {
+        const isOpen = body.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (icon) icon.textContent = isOpen ? '−' : '+';
+        });
+    });
+    });
+
+</script>
