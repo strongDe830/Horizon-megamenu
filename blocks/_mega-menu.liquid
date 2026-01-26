@@ -1,43 +1,7 @@
 {% assign block_settings = block.settings %}
-{%- capture mega_menu -%}
-    <li class="mega-menu__content mega-menu__column mega-menu__column--span-1 header-menu__left-side" data-handle="{{ block.settings.target_text | handleize }}">
-        <div class="link-list">
-            <ul>
-                {% for link in block.settings.inside_menu.links %}
-                    <li>
-                        <a
-                            href="{{ link.url }}"
-                            class="mega-menu__link"
-                        >
-                            <span class="mega-menu__link-title wrap-text">{{- link.title -}}</span>
-                        </a>
-                    </li>
-                {% endfor %}
-            </ul>
-        </div>
-        <div class="image-wrapper">
-            <a href="{{ block.settings.cta_link }}">
-                <div class="image">
-                    {%- assign featured = block.settings.cta_image -%}
-                    {% if featured != blank %}
-                        <img
-                            src="{{ featured | image_url: width: 800 }}"
-                            alt="{{ featured.alt | escape }}"
-                            loading="lazy"
-                            class="mega-menu_image"
-                        >
-                    {% endif %}
-                </div>
-            </a>
-            <div class="text">
-                {%- if block.settings.cta_text != blank -%}
-                    <span>{{ block.settings.cta_text }}</span>
-                {%- endif -%}
-            </div>
-        </div>
-    </li>
-{%- endcapture -%}
-
+{% capture mega_menu %}
+  {% content_for 'blocks' %}
+{% endcapture %}
 {% capture children %}
     {% for link in block_settings.menu.links %}
         <li
@@ -107,7 +71,6 @@
         </button>
     </li>
 {% endcapture %}
-
 {% capture mobile_menu %}
     {% for link in block_settings.menu.links %}
         <li
@@ -163,12 +126,11 @@
         </li>
     {% endfor %}
 {% endcapture %}
-
 <div
     class="menu-list hidden"
     style="{% render 'menu-font-styles', settings: block_settings %}"
     data-target="{{ block.settings.parent_link_title }}"
->   
+>
 {% assign class = 'overflow-menu' %}
 {% render 'overflow-list',
     class: class,
@@ -179,7 +141,6 @@
     attributes: 'data-skip-node-update'
 %}
 </div>
-
 <div class="hidden desktop:hidden mm-panel" data-panel="panel-{{ block_settings.parent_link_title | handleize }}">
     {{ mobile_menu }}
 </div>
@@ -196,7 +157,7 @@
         font-weight: 700;
         line-height: 28px;
         letter-spacing: 0.8px;
-        text-transform: uppercase;        
+        text-transform: uppercase;
     }
     .mega-menu__content .link-list ul a {
         padding: 0;
@@ -226,7 +187,6 @@
         letter-spacing: 0.2px;
     }
 </style>
-
 {% schema %}
 {
   "name": "mega menu",
@@ -239,38 +199,14 @@
             "info": "Must match the top-level menu item exactly, e.g. 'Mystery & Crime'."
         },
         {
-          "type": "text",
-          "id": "target_text",
-          "label": "Target mega menu title"
-        },
-        {
             "type": "link_list",
             "id": "menu",
             "label": "Menu"
-        },
+        }
+    ],
+    "blocks": [
         {
-            "type": "link_list",
-            "id": "inside_menu",
-            "label": "Menus on mega menu"
-        },
-        {
-            "type": "header",
-            "content": "CTA Settings"
-        },
-        {
-          "type": "image_picker",
-          "id": "cta_image",
-          "label": "Image"
-        },
-        {
-          "type": "text",
-          "id": "cta_text",
-          "label": "Text"
-        },
-        {
-            "type": "url",
-            "id": "cta_link",
-            "label": "Link"
+            "type": "_mega-submenu"
         }
     ],
   "presets": [

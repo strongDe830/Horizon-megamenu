@@ -1,18 +1,15 @@
 {%- doc -%}
   Intended for use in a block similar to the text block.
-
   @param {string} [class] - custom class to define in addition to text-block classes
   @param {string} [fallback_text] - fallback text if settings.text does not exist
   @param {object} [block] - The block object
   @param {string} [width] - width of the text block
 {%- enddoc -%}
-
 {% liquid
   assign block_settings = block.settings
   assign plain_text = block_settings.text | strip_newlines | strip_html | strip
   assign text_width = width | default: block_settings.width
   assign custom_font_family = block_settings.custom_font_family
-
   if block_settings.font_size contains 'heading-lg' or block_settings.font_size contains 'heading-xl'
     assign type = 'display'
   elsif block_settings.font_size contains 'heading'
@@ -23,7 +20,6 @@
   if block_settings.type_preset == 'rte' or block_settings.type_preset == 'paragraph'
     assign is_rte = true
   endif
-
   capture text_block_classes
     if text_width == '100%'
       echo 'text-block--align-' | append: block_settings.alignment
@@ -46,7 +42,7 @@
     if is_rte
       echo ' rte '
     endif
-    if block_settings.custom_font 
+    if block_settings.custom_font
       echo ' custom-font--family '
     endif
   endcapture
@@ -56,12 +52,10 @@
     font-family: {{ custom_font_family }};
   }
 {% endstyle %}
-
 {% capture attributes %}
   class="{{ class }} spacing-style text-block text-block--{{ block.id }} {{ block_settings.type_preset }}
     {{ text_block_classes }}
   "
-
   style="
     {% render 'spacing-padding', settings: block_settings %}
     {% render 'typography-style', settings: block_settings %}
@@ -76,56 +70,88 @@
       --text-padding: max(var(--padding-2xs), calc((var(--text-corner-radius) + var(--padding-xs)) * (1 - cos(45deg))));
     {% endif %}
   "
-
   {{ block.shopify_attributes }}
 {% endcapture %}
-
 {% liquid
   # {{ attributes }} must be on the immediate HTML parent of the text to preserve
   # the click-to-edit connection in the theme editor. Any break between the text,
   # including if-statements, will break the connection.
-
   assign element = 'div'
   if is_rte
     assign element = 'rte-formatter'
   endif
 %}
-
 {% if fallback_text != blank and plain_text == blank %}
   <div {{ attributes | strip_newlines | strip }}>
     {{ fallback_text }}
   </div>
 {% elsif plain_text != blank %}
-  <{{ element }} {{ attributes | strip_newlines | strip }}>
-    {{ block.settings.text }}
-  </{{ element }}>
-{% endif %}
+  {%- if closest.product.metafields.custom.sous_titre != blank -%}
+    <div class="product-title__group" style="{% if text_width == "100%" %}flex-direction: column;{% endif %}">
+  {%- endif -%}
+    {%- if block.settings.truncatewords -%}
+      <div class="desktop:hidden mobile-description">
+        {% assign full_text = block.settings.text | strip_html %}
+        {% assign short_text = full_text | truncatewords: 15, '…' %}
 
+        <div class="teaser" data-readmore-wrapper>
+          <p class="teaser-text">
+            <span class="teaser-text__short">{{ short_text }}</span>
+            <span class="teaser-text__full">{{ full_text }}</span>
+          </p>
+
+          <button type="button" class="teaser-read-more" data-readmore-toggle>
+            Lire plus
+          </button>
+        </div>
+      </div>    
+    {% else %}
+      <{{ element }} {{ attributes | strip_newlines | strip }}>
+        {{ block.settings.text }}
+      </{{ element }}>            
+    {%- endif -%}      
+    <div class="sous_titre-with-country hidden">
+      {%- if closest.product.metafields.custom.sous_titre != blank -%}
+        <span>{{ closest.product.metafields.custom.sous_titre }}</span>
+      {%- endif -%}
+      {%- if closest.product.metafields.custom.origine != blank -%}
+        {%- assign origin_value = closest.product.metafields.custom.origine.value | handleize -%}
+        {%- if origin_value  == 'france'-%}
+          <div class="flag-by-country">
+            <span class="svg-wrapper">{{- 'icon-france.svg' | inline_asset_content -}}</span>
+            <span class="text">{{ 'products.product.france' | t }}</span>
+          </div>
+        {% else %}
+          <div class="flag-by-country">
+            <span class="svg-wrapper">{{- 'icon-euro.svg' | inline_asset_content -}}</span>
+            <span class="text">{{ 'products.product.europe' | t }}</span>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- if closest.product.metafields.custom.sous_titre != blank -%}
+  </div>
+  {%- endif -%}
+{% endif %}
 {% stylesheet %}
   :root {
     --text-align-default: left;
   }
-
   [style*='--horizontal-alignment: center'] .text-block {
     --text-align-default: center;
   }
-
   [style*='--horizontal-alignment: flex-end'] .text-block {
     --text-align-default: right;
   }
-
   [style*='--horizontal-alignment: flex-start'] > .text-block {
     --text-align-default: left;
   }
-
   [style*='--horizontal-alignment: center'] > .text-block {
     --text-align-default: center;
   }
-
   [style*='--horizontal-alignment: flex-end'] > .text-block {
     --text-align-default: right;
   }
-
   .text-block {
     width: var(--width);
     max-width: 100%;
@@ -133,96 +159,164 @@
     flex-direction: column;
     align-items: var(--horizontal-alignment);
   }
-
   .text-block > * {
     width: var(--width);
     max-inline-size: min(100%, var(--max-width, 100%));
     text-align: var(--text-align, var(--text-align-default));
     text-wrap: var(--text-wrap);
   }
-
   .text-block:not(.text-block--full-width).rte,
   .text-block:not(.text-block--full-width).paragraph {
     /* Safari doesn't support pretty, so fallback to balance */
     text-wrap: balance;
     text-wrap: pretty;
   }
-
   .text-block:not(.text-block--full-width):is(.h1, .h2, .h3, .h4, .h5, .h6) {
     text-wrap: balance;
   }
-
   /* Hide underline unless text is using paragraph styles. */
   .text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) a {
     text-decoration-color: transparent;
   }
-
   .text-block h1,
   .text-block.h1 > * {
     margin-block: var(--font-h1--spacing);
   }
-
   .text-block h2,
   .text-block.h2 > * {
     margin-block: var(--font-h2--spacing);
   }
-
   .text-block h3,
   .text-block.h3 > * {
     margin-block: var(--font-h3--spacing);
   }
-
   .text-block h4,
   .text-block.h4 > * {
     margin-block: var(--font-h4--spacing);
   }
-
   .text-block h5,
   .text-block.h5 > * {
     margin-block: var(--font-h5--spacing);
   }
-
   .text-block h6,
   .text-block.h6 > * {
     margin-block: var(--font-h6--spacing);
   }
-
   .text-block p,
   .text-block.p > * {
     margin-block: var(--font-paragraph--spacing);
   }
-
   .text-block > *:first-child {
     margin-block-start: 0;
   }
-
   .text-block > *:last-child {
     margin-block-end: 0;
   }
-
   .text-block--align-center,
   .text-block--align-center > * {
     margin-inline: auto;
   }
-
   .text-block--align-right,
   .text-block--align-right > * {
     margin-inline-start: auto;
   }
-
   .text-block--background {
     background-color: var(--text-background-color);
     border-radius: var(--text-corner-radius);
-
     /* To avoid text being cropped when using a border radius we add a minimum padding. */
     padding-block-start: max(var(--text-padding), var(--padding-block-start, 0));
     padding-block-end: max(var(--text-padding), var(--padding-block-end, 0));
     padding-inline-start: max(var(--text-padding), var(--padding-inline-start, 0));
     padding-inline-end: max(var(--text-padding), var(--padding-inline-end, 0));
   }
-
   .custom-color,
   .custom-color > :is(h1, h2, h3, h4, h5, h6, p, *) {
     color: var(--color);
   }
+  .view-product-title + div .sous_titre-with-country {
+    display: flex !important;
+  }
+  .product-title__group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: var(--gap-lg);
+  }
+  .sous_titre-with-country {
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .flag-by-country {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xs);
+  }
+  .sous_titre-with-country span {    
+    color: #433E48;
+    font-family: universe;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px;
+    text-transform: uppercase;
+  }
+  .flag-by-country .text {
+    color: #433E48;
+    font-family: universe;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 12px;
+    text-transform: uppercase;
+  }
+  .mobile-description div {
+    color: #433E48;
+    font-family: Perpetua;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+  }
+  .teaser-read-more {
+    cursor: pointer;
+    color: #C7C5C8;
+    font-family: universe;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    text-decoration: underline;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  .teaser-text__full {
+    display: none;
+  }
+  .teaser--expanded .teaser-text__short {
+    display: none;
+  }
+  .teaser--expanded .teaser-text__full {
+    display: inline;
+  }
+  .teaser-text {
+    margin: 0;
+  }
+
 {% endstylesheet %}
+
+<script>
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-readmore-toggle]');
+    if (!btn) return;
+
+    const wrapper = btn.closest('[data-readmore-wrapper]');
+    if (!wrapper) return;
+
+    const expanded = wrapper.classList.toggle('teaser--expanded');
+
+    btn.textContent = expanded ? 'Lire moins' : 'Lire plus';
+  });
+</script>

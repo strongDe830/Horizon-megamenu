@@ -82,7 +82,7 @@
         on:click="/close"
       >
         <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
-          {{- 'icon-back.svg' | inline_asset_content -}}          
+          {{- 'icon-mobile-header-close.svg' | inline_asset_content -}}        
         </span>
       </button>
       <nav
@@ -237,8 +237,8 @@
                         on:click="header-drawer/open"
                       >
                         <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
-                        <span class="svg-wrapper icon-caret icon-caret--forward">
-                          {{- 'icon-caret.svg' | inline_asset_content -}}
+                        <span class="svg-wrapper icon-caret icon-caret--forward left-ahead">
+                          {{- 'icon-left-arrow.svg' | inline_asset_content -}}
                         </span>
                       </summary>
                       <div
@@ -255,21 +255,11 @@
                               on:click="header-drawer/back"
                               aria-label="{{ 'actions.back' | t }}"
                             >
-                              <span class="svg-wrapper icon-caret icon-caret--backward">
-                                {{- 'icon-caret.svg' | inline_asset_content -}}
+                              <span class="svg-wrapper icon-caret icon-caret--backward right-ahead">
+                                {{- 'icon-mobile-header-close.svg' | inline_asset_content -}}
                               </span>
                               <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
-                            </button>
-                            <button
-                              class="button button-unstyled close-button menu-drawer__close-button"
-                              type="button"
-                              aria-label="{{ 'actions.close' | t }}"
-                              on:click="header-drawer/close"
-                            >
-                              <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
-                                {{- 'icon-close.svg' | inline_asset_content -}}
-                              </span>
-                            </button>
+                            </button>                            
                           </div>
                           {% liquid
                             assign render_link_image = false
@@ -346,7 +336,7 @@
                                             {{- childlink.title | escape -}}
                                           </span>
                                           <span class="svg-wrapper icon-plus">
-                                            {{- 'icon-plus.svg' | inline_asset_content -}}
+                                            {{- 'icon-left-arrow.svg' | inline_asset_content -}}
                                           </span>
                                         </summary>
                                         {% liquid
@@ -365,9 +355,20 @@
                                           role="list"
                                           tabindex="-1"
                                         >
+                                          <summary
+                                            id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                                            class="menu-drawer__menu-item menu-drawer__menu-item--parent focus-inset center" onclick="this.closest('details').removeAttribute('open');"
+                                          >
+                                            <span class="svg-wrapper icon-caret icon-caret--backward right-ahead">
+                                              {{- 'icon-mobile-header-close.svg' | inline_asset_content -}}
+                                            </span>
+                                            <span class="menu-drawer__menu-item-text wrap-text">
+                                              {{- childlink.title | escape -}}
+                                            </span>
+                                          </summary>
                                           {%- for grandchildlink in childlink.links -%}
                                             <li
-                                              class="menu-drawer__list-item"
+                                              class="menu-drawer__list-item menu-drawer__list-item-{{ childlink.handle }}-{{ grandchildlink.handle }}"
                                               style="--menu-drawer-animation-index: {{ forloop.index }};"
                                             >
                                               <a
@@ -635,7 +636,7 @@
                       on:click="header-drawer/back"
                     >
                       <span class="svg-wrapper icon-caret icon-caret--backward">
-                        {{- 'icon-caret.svg' | inline_asset_content -}}
+                        {{- 'icon-mobile-header-close.svg' | inline_asset_content -}}
                       </span>
                       {{ 'content.localization_region_and_language' | t }}
                     </button>
@@ -663,6 +664,42 @@
             </drawer-localization-component>
           {% endif %}
         {%- endif -%}
+      </div>
+      <div class="custom-menu-list">
+        <div class="custom-menu-item">
+          <span class="svg-wrapper icon-plus">
+            {{ 'search-output.svg' | inline_asset_content }}
+          </span>
+          <a href="/search" class="menu-text">Rechercher</a>
+        </div>
+
+        <div class="custom-menu-item">
+          <span class="svg-wrapper icon-plus">
+            {{ 'search-output.svg' | inline_asset_content }}
+          </span>
+          <a href="/pages/stores" class="menu-text">Nos boutiques</a>
+        </div>
+
+        <div class="custom-menu-item">
+          <span class="svg-wrapper icon-plus">
+            {{ 'search-output.svg' | inline_asset_content }}
+          </span>
+          <a href="/account" class="menu-text">Mon compte</a>
+        </div>
+
+        <div class="custom-menu-item">
+          <span class="svg-wrapper icon-plus">
+            {{ 'search-output.svg' | inline_asset_content }}
+          </span>
+          <a href="/pages/contact" class="menu-text">Service clients</a>
+        </div>
+
+        <div class="custom-menu-item">
+          <span class="svg-wrapper icon-plus">
+            {{ 'search-output.svg' | inline_asset_content }}
+          </span>
+          <a href="/localization" class="menu-text">France / Français</a>
+        </div>
       </div>
 
       {% liquid
@@ -880,6 +917,15 @@
     }
   }
 
+  .menu-drawer__inner-submenu .menu-drawer__nav-buttons button {
+    justify-content: center;
+  }
+
+  .menu-drawer__inner-submenu .menu-drawer__nav-buttons button .svg-wrapper {
+    position: absolute;
+    left: 20px;
+  }
+
   .menu-drawer__nav-buttons {
     display: flex;
     justify-content: space-between;
@@ -902,6 +948,30 @@
       text-transform: uppercase;
       letter-spacing: 0.7px;
       color: #433E48;
+    }
+    .svg-wrapper.icon-caret.icon-caret--backward.right-ahead {
+      transform: rotate(-90deg);
+    }    
+    .svg-wrapper.icon-caret.icon-caret--forward.left-ahead { 
+      transform: rotate(90deg);
+    }
+    .menu-drawer__menu-item.menu-drawer__menu-item--parent.focus-inset.center {
+     justify-content: center; 
+     padding-top: 18px;
+    }
+    .menu-drawer__menu-item.menu-drawer__menu-item--parent.focus-inset.center .svg-wrapper {
+      position: absolute;
+      left: 0;
+    }   
+    header-component#header-component .menu-drawer__submenu .menu-drawer__inner-submenu ul.menu-drawer__menu li.menu-drawer__list-item .menu-drawer__menu-item.menu-drawer__menu-item--parent.focus-inset.center .menu-drawer__menu-item-text {
+      text-align: center;
+      font-family: universe;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 24px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
     }
   }
 
@@ -1147,7 +1217,7 @@
   .menu-drawer__menu-item-text {
     overflow: hidden;
     text-overflow: ellipsis;
-    color: #433E48;
+    color: #B9E0DD;
     font-family: 'universe';
     font-size: 14px;
     font-style: normal;
@@ -1172,7 +1242,6 @@
     height: fit-content;
     margin: 0;
     padding-block: var(--padding-lg);
-    padding-inline-start: var(--padding-xl);
     flex-shrink: 0;
   }
 
@@ -1245,7 +1314,7 @@
 
   .menu-open>.menu-drawer {
     top: 60px;
-    background-color: #F4EBDA;
+    background-color: #3D4D55;
   }
 
   @keyframes menu-drawer-nav-open {
@@ -1286,6 +1355,24 @@
       display: block !important;
       left: 0;
       transition: all ease 0.4s;
+    }
+    .start-level.mm-panel.is-active.open {
+      top: 0;
+    }
+    .menu-text {
+      color: #B9E0DD;
+      font-family: Perpetua;
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 28px;
+    }
+    header-component#header-component accordion-custom details[open] ul.menu-drawer__menu.menu-drawer__menu--grandchildlist.details-content li.menu-drawer__list-item.menu-drawer__list-item-couverts-titre {
+      margin: 0;
+    }    
+    header-component#header-component accordion-custom details[open] ul.menu-drawer__menu.menu-drawer__menu--grandchildlist.details-content li.menu-drawer__list-item.menu-drawer__list-item-couverts-titre span {
+      font-size: 14px;
+      line-height: 24px; 
     }
   }
 {% endstylesheet %}

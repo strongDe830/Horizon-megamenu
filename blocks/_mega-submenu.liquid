@@ -1,0 +1,78 @@
+<li class="mega-menu__content mega-menu__column mega-menu__column--span-1 header-menu__left-side" data-handle="{{ block.settings.target_text | handleize }}">
+        <div class="link-list">
+            <ul>
+                {% for link in block.settings.inside_menu.links %}
+                    <li>
+                        <a
+                            href="{{ link.url }}"
+                            class="mega-menu__link"
+                        >
+                            <span class="mega-menu__link-title wrap-text">{{- link.title -}}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="image-wrapper">
+            <a href="{{ block.settings.cta_link }}">
+                <div class="image">
+                    {%- assign featured = block.settings.cta_image -%}
+                    {% if featured != blank %}
+                        <img
+                            src="{{ featured | image_url: width: 800 }}"
+                            alt="{{ featured.alt | escape }}"
+                            loading="lazy"
+                            class="mega-menu_image"
+                        >
+                    {% endif %}
+                </div>
+            </a>
+            <div class="text">
+                {%- if block.settings.cta_text != blank -%}
+                    <span>{{ block.settings.cta_text }}</span>
+                {%- endif -%}
+            </div>
+        </div>
+    </li>
+{%  schema  %}
+    {
+  "name": "mega menu",
+  "tag": null,
+    "settings": [
+        {
+          "type": "text",
+          "id": "target_text",
+          "label": "Target mega menu title"
+        },
+        {
+            "type": "link_list",
+            "id": "inside_menu",
+            "label": "Menus on mega menu"
+        },
+        {
+            "type": "header",
+            "content": "CTA Settings"
+        },
+        {
+          "type": "image_picker",
+          "id": "cta_image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "Text"
+        },
+        {
+            "type": "url",
+            "id": "cta_link",
+            "label": "Link"
+        }
+    ],
+  "presets": [
+    {
+      "name": "sub mega menu"
+    }
+  ]
+}
+{% endschema %}

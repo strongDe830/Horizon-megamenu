@@ -193,6 +193,31 @@
     opacity: var(--skeleton-opacity);
     border-radius: 4px;
   }
+  .product-recommendations .product-details {
+    display: none;
+  }
+  .product-recommendations .recommend-swatch {
+    display: block !important;
+  }
+  .product-recommendations .variant-option+.variant-option {
+    margin: 0;
+  }
+  .product-recommendations swatches-variant-picker-component {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .product-recommendations .recommend-swatch.more-btn {
+    margin-top: 5px;
+  }
+  .product-recommendations .svg-wrapper,
+  .product-recommendations .svg-wrapper svg {
+    width: 44px;
+    height: 44px;
+  }
+  .product-recommendations slideshow-arrows .slideshow-control {
+    padding: 0;
+  }
 {% endstylesheet %}
 
 {% schema %}

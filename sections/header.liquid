@@ -2,7 +2,9 @@
 
 {% liquid
   assign order = 'logo,menu,localization,right-menu,search,mobile_search,actions'
-  assign menu_list = section.settings.menu
+  assign desktop_menu = section.settings.menu
+  assign mobile_menu_list = section.settings.mobile_menu | default: section.settings.menu
+
 
   if shop.customer_accounts_enabled
     assign order = 'logo,menu,localization,right-menu,mobile_search,search,actions'
@@ -49,12 +51,14 @@
   endcapture
 
   capture menu
-    content_for 'block', type: '_header-menu', id: 'header-menu', menu: menu_list
+    content_for 'block', type: '_header-menu', id: 'header-menu', menu: desktop_menu
   endcapture
 
+
   capture mobile_menu
-    content_for 'block', type: '_header-menu', id: 'header-menu', variant: 'mobile', menu_list: menu_list
+    content_for 'block', type: '_header-menu', id: 'header-menu', variant: 'mobile', menu_list: mobile_menu_list
   endcapture
+
 
   capture navigation_bar
     content_for 'block', type: '_header-menu', id: 'header-menu', variant: 'navigation_bar', transparent: transparent
@@ -799,7 +803,58 @@
   overflow-list [slot="more"] {
     display: none !important;
   }
-
+  @media(min-width:768px){
+    .custom-menu-list {
+          display: none;
+      }  
+  }
+  @media(max-width:767px){
+    header-component#header-component div#link-produits ul.menu-drawer__menu.menu-drawer__menu--childlist > li.menu-drawer__list-item {
+      margin-left: 10px;
+    }
+    header-component#header-component .menu-drawer__inner-submenu {
+      background-color: #3D4D55;
+    }
+    header-component#header-component accordion-custom details[open] ul.menu-drawer__menu.menu-drawer__menu--grandchildlist.details-content {
+      background: #3D4D55;
+      gap: 8px;
+    }
+    header-component#header-component accordion-custom details[open] ul.menu-drawer__menu.menu-drawer__menu--grandchildlist.details-content li.menu-drawer__list-item {
+      margin-left: 50px;
+    }
+    header-component#header-component .menu-drawer__submenu .menu-drawer__inner-submenu ul.menu-drawer__menu li.menu-drawer__list-item span.menu-drawer__menu-item-text {
+      font-family: Perpetua;
+      text-transform: none;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 28px;
+    }
+    header-component#header-component .menu-drawer__featured-content {
+        display: none;
+    }
+    details#Details-menu-drawer-menu-item-1>.menu-drawer__submenu>.menu-drawer__inner-submenu>ul.menu-drawer__menu li.menu-drawer__list-item:has(a#HeaderDrawer-produits-meilleures-ventes) {
+        margin-top: 60px;
+    } 
+    details#Details-menu-drawer-menu-item-1>.menu-drawer__submenu>.menu-drawer__inner-submenu>ul.menu-drawer__menu li.menu-drawer__list-item a#HeaderDrawer-produits-meilleures-ventes span,
+    details#Details-menu-drawer-menu-item-1>.menu-drawer__submenu>.menu-drawer__inner-submenu>ul.menu-drawer__menu li.menu-drawer__list-item a#HeaderDrawer-produits-coffrets span,
+    details#Details-menu-drawer-menu-item-1>.menu-drawer__submenu>.menu-drawer__inner-submenu>ul.menu-drawer__menu li.menu-drawer__list-item a#HeaderDrawer-produits-made-in-france span,
+    details#Details-menu-drawer-menu-item-1>.menu-drawer__submenu>.menu-drawer__inner-submenu>ul.menu-drawer__menu li.menu-drawer__list-item a#HeaderDrawer-produits-offres-exclusives span,
+    details#Details-menu-drawer-menu-item-1>.menu-drawer__submenu>.menu-drawer__inner-submenu>ul.menu-drawer__menu a#HeaderDrawer-produits-couverts-titre span {
+        font-family: universe !important;
+    }
+    details#Details-menu-drawer-menu-item-1>.menu-drawer__submenu>.menu-drawer__inner-submenu>ul.menu-drawer__menu li.menu-drawer__list-item a#HeaderDrawer-produits-meilleures-ventes span,
+    details#Details-menu-drawer-menu-item-1>.menu-drawer__submenu>.menu-drawer__inner-submenu>ul.menu-drawer__menu li.menu-drawer__list-item a#HeaderDrawer-produits-coffrets span,
+    details#Details-menu-drawer-menu-item-1>.menu-drawer__submenu>.menu-drawer__inner-submenu>ul.menu-drawer__menu li.menu-drawer__list-item a#HeaderDrawer-produits-made-in-france span,
+    details#Details-menu-drawer-menu-item-1>.menu-drawer__submenu>.menu-drawer__inner-submenu>ul.menu-drawer__menu li.menu-drawer__list-item a#HeaderDrawer-produits-offres-exclusives span{
+      font-size:16px !important;
+    }
+    .custom-menu-list {
+        padding-left: 12px;
+        margin-bottom: 80px;
+        font-size: 18px;
+        font-family: Perpetua;
+    }
+  }
 </style>
 
 {% unless request.design_mode %}
@@ -832,6 +887,11 @@
       "id": "right_menu",
       "label": "Menu right",
       "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "mobile_menu",
+      "label": "Mobile menu"
     },
     {
       "type": "header",

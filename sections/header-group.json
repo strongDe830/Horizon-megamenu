@@ -73,49 +73,98 @@
             "image_border_radius": 0,
             "navigation_bar": false,
             "color_scheme_navigation_bar": "",
-            "drawer_accordion": false,
+            "drawer_accordion": true,
             "drawer_accordion_expand_first": false,
             "drawer_dividers": false
           },
           "blocks": {
-            "mega_menu_tHJ6T4": {
+            "mega_menu_BpmUMJ": {
               "type": "_mega-menu",
               "name": "mega menu",
               "settings": {
                 "parent_link_title": "Produits",
-                "target_text": "Couverts",
-                "menu": "main-menu",
-                "inside_menu": "inside-menu",
-                "cta_image": "shopify://shop_images/FUSE_CLOSE_UP_V2_2.png",
-                "cta_text": "Légende Lorem ipsum",
-                "cta_link": "shopify://products/couverts"
+                "menu": "main-menu"
               },
-              "blocks": {}
+              "blocks": {
+                "mega_submenu_qkEdLK": {
+                  "type": "_mega-submenu",
+                  "name": "sub mega menu",
+                  "settings": {
+                    "target_text": "Couverts",
+                    "inside_menu": "inside-menu",
+                    "cta_image": "shopify://shop_images/470249333_17988990341754907_3267692797651777274_n.png",
+                    "cta_text": "Légende Lorem ipsum",
+                    "cta_link": "#"
+                  },
+                  "blocks": {}
+                },
+                "mega_submenu_zzC4cU": {
+                  "type": "_mega-submenu",
+                  "name": "sub mega menu",
+                  "settings": {
+                    "target_text": "Vaisselle",
+                    "inside_menu": "inside-menu",
+                    "cta_image": "shopify://shop_images/f8b40bbf2cbeb6d7747c9b7dfea6922f43b8366d.jpg",
+                    "cta_text": "Légende Lorem ipsum",
+                    "cta_link": "#"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "mega_submenu_qkEdLK",
+                "mega_submenu_zzC4cU"
+              ]
             },
-            "mega_menu_i73gmL": {
+            "mega_menu_3UkYkw": {
               "type": "_mega-menu",
               "name": "mega menu",
               "settings": {
                 "parent_link_title": "Coffrets et Ménagères",
-                "target_text": "Vaisselle",
-                "menu": "main-menu",
-                "inside_menu": "mega-menu",
-                "cta_image": "shopify://shop_images/2c3b82f1004310de00f80c372813b04d757757c7_09d636e9-a35e-4bb6-9dad-88b46316016d.jpg",
-                "cta_text": "Légende Lorem ipsum",
-                "cta_link": "#"
+                "menu": "main-menu"
               },
-              "blocks": {}
+              "blocks": {
+                "mega_submenu_rrYcmT": {
+                  "type": "_mega-submenu",
+                  "name": "sub mega menu",
+                  "settings": {
+                    "target_text": "Vaisselle",
+                    "inside_menu": "inside-menu",
+                    "cta_image": "shopify://shop_images/045827b7e53eafe72d2e8626c1814fc346ed3fe3.jpg",
+                    "cta_text": "Légende Lorem ipsum",
+                    "cta_link": "#"
+                  },
+                  "blocks": {}
+                },
+                "mega_submenu_jKqEVe": {
+                  "type": "_mega-submenu",
+                  "name": "sub mega menu",
+                  "settings": {
+                    "target_text": "Couverts",
+                    "inside_menu": "inside-menu",
+                    "cta_image": "shopify://shop_images/2c3b82f1004310de00f80c372813b04d757757c7_09d636e9-a35e-4bb6-9dad-88b46316016d.jpg",
+                    "cta_text": "Légende Lorem ipsum",
+                    "cta_link": "#"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "mega_submenu_rrYcmT",
+                "mega_submenu_jKqEVe"
+              ]
             }
           },
           "block_order": [
-            "mega_menu_tHJ6T4",
-            "mega_menu_i73gmL"
+            "mega_menu_BpmUMJ",
+            "mega_menu_3UkYkw"
           ]
         }
       },
       "settings": {
         "menu": "mega-menu",
         "right_menu": "menu-right-bar",
+        "mobile_menu": "mobile-mega-menu",
         "logo_position": "center",
         "menu_position": "left",
         "menu_row": "top",

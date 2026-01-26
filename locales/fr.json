@@ -319,7 +319,9 @@
       "in_cart": "dans le panier",
       "default_title": "Titre par défaut",
       "sticky_add_to_cart": "Barre d’ajout rapide au panier",
-      "from_text":"à partir de"
+      "from_text":"à partir de",
+      "france": "made in france",
+      "europe": "Made in Europe"
     }
   },
   "fields": {

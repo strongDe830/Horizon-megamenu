@@ -1,0 +1,67 @@
+{%- assign current_product    = product -%}
+{%- assign current_collection = collection -%}
+
+{%- if current_collection == nil and current_product and current_product.collections.size > 0 -%}
+  {%- assign current_collection = current_product.collections.first -%}
+{%- endif -%}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol class="breadcrumbs__list">
+    {%- comment %} 1. HOME {%- endcomment -%}
+    <li class="breadcrumbs__item">
+      <a href="{{ routes.root_url }}">Home</a>
+    </li>
+
+    {%- comment %}
+      2. Top-level “Produits” (optional)
+      Point this wherever your “Produits” page lives.
+      You can hard-code it or make it a setting.
+    {%- endcomment -%}
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__separator">/</span>
+      <a href="/collections/produits">Produits</a>
+    </li>
+
+    {%- comment %} 3. Collection (e.g. Couverts de table) {%- endcomment -%}
+    {%- if current_collection -%}
+      <li class="breadcrumbs__item">
+        <span class="breadcrumbs__separator">/</span>
+        <a href="{{ current_collection.url }}">
+          {{ current_collection.title }}
+        </a>
+      </li>
+    {%- endif -%}
+
+    {%- comment %} 4. Product title (no link, active) {%- endcomment -%}
+    {%- if current_product -%}
+      <li class="breadcrumbs__item breadcrumbs__item--current" aria-current="page">
+        <span class="breadcrumbs__separator">/</span>
+        <span>{{ current_product.title }}</span>
+      </li>
+    {%- endif -%}
+  </ol>
+</nav>
+
+<style>
+    .breadcrumbs__list {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        list-style: none;
+        gap: 5px;
+    }
+    .breadcrumbs__item.breadcrumbs__item--current span {
+        color: #433E48;
+        font-size: 10px;
+        line-height: 20px;
+        font-family: universe;
+    }
+    .breadcrumbs__item span.breadcrumbs__separator,
+    .breadcrumbs__item a {
+        color: #C7C5C8;
+        text-transform: uppercase;
+        font-size: 10px;
+        line-height: 20px;
+        font-family: universe;
+    }
+</style>
